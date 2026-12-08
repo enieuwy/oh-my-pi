@@ -1038,11 +1038,14 @@ export interface ExtensionContext {
 	 */
 	addAdditionalContext?(context: string): void;
 	/**
-	 * The user reach of the tool call this context serves, present only while
-	 * a registered tool is executing. It can differ from {@link ui}/{@link hasUI}:
-	 * plain RPC mode gives extensions a UI but tools none.
+	 * The tool call this context serves, present only while a registered tool is
+	 * executing. `ui`/`hasUI` are its user reach, which can differ from
+	 * {@link ui}/{@link hasUI}: plain RPC mode gives extensions a UI but tools none.
+	 * When an eval cell or a `bash` tool command runs the tool, `programmatic` is
+	 * true and `parentToolCallId` names that outer eval or `bash` call; a direct
+	 * call has neither.
 	 */
-	toolContext?: Pick<AgentToolContext, "ui" | "hasUI" | "toolCall">;
+	toolContext?: Pick<AgentToolContext, "ui" | "hasUI" | "toolCall" | "programmatic" | "parentToolCallId">;
 	/**
 	 * Run the NATIVE built-in implementation of the tool this handler re-registered, with `params`,
 	 * and return its result. Lets a tool that re-registers a built-in (e.g. wrapping `write` to add

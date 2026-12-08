@@ -38,6 +38,8 @@
 
 ### Fixed
 
+- Registered extension tools that an eval cell or a `bash` tool command runs now see `ctx.toolContext.parentToolCallId` (the outer call's id) and `ctx.toolContext.programmatic`, so a tool can tell a nested call from a direct one.
+
 - Images sent to Refuseless models are now sent inline instead of as remote image links, which Refuseless rejects with a 400 error.
 
 - `/shake thinking` keeps reasoning already held in the live Antigravity CLI conversation and no longer counts it as freed context ([#22164](https://github.com/can1357/oh-my-pi/issues/22164)).

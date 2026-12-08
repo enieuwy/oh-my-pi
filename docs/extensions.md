@@ -857,6 +857,11 @@ returns an error. Within one call, the tool's own context (including tools run a
 Calls Cursor executes on its exec channel deliver context after their buffered results, on the next
 provider request.
 
+An eval cell (`tool.<name>(...)`) or a `bash` tool command can also run a registered tool. omp then
+reports only the outer `eval` or `bash` call's own start and end. The tool can tell where the call came
+from through `ctx.toolContext`: `programmatic` is true and `parentToolCallId` names that outer call. A
+direct call has neither.
+
 ### Delegating to a native built-in (`ctx.invokeTool`)
 
 A tool that re-registers a built-in name (e.g. wrapping `write` to add logging or a policy check) can
